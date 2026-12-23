@@ -385,7 +385,7 @@ export function defaultAppSettings(opt?: {
   autoSaveDirectory?: string; // Deprecated
 }): AppSettings {
   return {
-    language: Language.JA,
+    language: Language.EN,
     thema: Thema.STANDARD,
     backgroundImageType: BackgroundImageType.NONE,
     boardLayoutType: BoardLayoutType.STANDARD,
