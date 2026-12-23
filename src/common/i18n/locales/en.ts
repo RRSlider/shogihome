@@ -484,6 +484,8 @@ export const en: Texts = {
   resetToEngineDefaultValues: "Reset to default values",
   defaultValue: "Default Value",
   freeTextUnsafe: "Free Text (Unsafe)",
+  offlineSetupHint:
+    "To play offline, add a local USI engine or download one while connected. Save and close, then choose the engine as your opponent in Offline Game.",
   noEngineRegistered: "No engine",
   noAvailableEngineDoYouWantToOpenEngineManagement:
     "No engines are available. Do you want to open Engine Management?",

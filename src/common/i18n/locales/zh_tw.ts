@@ -493,6 +493,8 @@ export const zh_tw: Texts = {
   resetToEngineDefaultValues: "回復至引擎預設設定",
   defaultValue: "預設値",
   freeTextUnsafe: "自由輸入（不建議）",
+  offlineSetupHint:
+    "離線對局前，請新增本機 USI 引擎或連線下載引擎。儲存並關閉後，在對局中選擇該引擎為對手。",
   noEngineRegistered: "尚未登錄引擎。",
   noAvailableEngineDoYouWantToOpenEngineManagement: "沒有可用的引擎。要開啟引擎管理嗎？",
   duplicate: "複製",

@@ -474,6 +474,7 @@ export type Texts = {
   resetToEngineDefaultValues: string;
   defaultValue: string;
   freeTextUnsafe: string;
+  offlineSetupHint: string;
   noEngineRegistered: string;
   noAvailableEngineDoYouWantToOpenEngineManagement: string;
   duplicate: string;

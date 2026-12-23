@@ -484,6 +484,8 @@ export const ja: Texts = {
   resetToEngineDefaultValues: "エンジンの既定値に戻す",
   defaultValue: "既定値",
   freeTextUnsafe: "自由入力(非推奨)",
+  offlineSetupHint:
+    "オフラインで対局するには、手元の USI エンジンを追加するか、オンラインでダウンロードしてください。保存して閉じた後、対局相手にそのエンジンを選びます。",
   noEngineRegistered: "エンジンが登録されていません。",
   noAvailableEngineDoYouWantToOpenEngineManagement:
     "利用可能なエンジンがありません。エンジン管理画面を開きますか？",

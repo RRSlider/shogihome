@@ -2,6 +2,10 @@
 
 # ShogiHome
 
+**RRSlider · AI-assisted desktop changes** — [Original by sunfish-shogi](https://github.com/sunfish-shogi/shogihome) · [English instructions](README.en.md)
+
+Engine Management now explains offline setup, brings newly added engines into view by clearing filters and keeps a save reminder visible. Add your own USI executable or use the desktop download dialog while online. Choose **Save and Close**, then select your opponent in **Offline Game**. No additional engines are bundled by this fork.
+
 [![Test](https://github.com/sunfish-shogi/shogihome/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/sunfish-shogi/shogihome/actions/workflows/test.yml)
 [![Test/CLI](https://github.com/sunfish-shogi/shogihome/actions/workflows/test-cli.yml/badge.svg?branch=main&event=push)](https://github.com/sunfish-shogi/shogihome/actions/workflows/test-cli.yml)
 [![Audit](https://github.com/sunfish-shogi/shogihome/actions/workflows/audit.yml/badge.svg)](https://github.com/sunfish-shogi/shogihome/actions/workflows/audit.yml)

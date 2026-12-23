@@ -498,6 +498,8 @@ export const vi: Texts = {
   resetToEngineDefaultValues: "Đặt lại về giá trị ban đầu",
   defaultValue: "Giá trị mặc định",
   freeTextUnsafe: "Nhập tự do (không hỗ trợ)",
+  offlineSetupHint:
+    "Để chơi ngoại tuyến, hãy thêm một engine USI có sẵn hoặc tải xuống khi có mạng. Lưu và đóng, sau đó chọn engine làm đối thủ.",
   noEngineRegistered: "Không có phần mềm",
   noAvailableEngineDoYouWantToOpenEngineManagement:
     "Không có phần mềm nào khả dụng. Bạn có muốn mở Quản lý phần mềm không?",

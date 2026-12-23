@@ -19,6 +19,8 @@
       <div ref="list" class="column engine-list">
         <div v-if="usiEngines.engineList.length === 0" class="engine">
           {{ t.noEngineRegistered }}
+          <p v-if="isNative()" class="setup-note">{{ t.offlineSetupHint }}</p>
+          <button v-if="isNative()" @click="add()">{{ t.addFromFile }}</button>
           <button v-if="isNative()" class="download-link" @click="openDownload()">
             {{ t.downloadAnEngine }}
           </button>
@@ -55,6 +57,13 @@
           </div>
         </div>
       </div>
+    </div>
+    <div
+      v-if="lastAdded && usiEngines.engineList.some((item) => item.uri === lastAdded)"
+      role="status"
+      class="setup-note"
+    >
+      {{ t.enginesAddedPleaseSave }}
     </div>
     <div class="menu row">
       <button class="wide" @click="add()">{{ t.addFromFile }}</button>
@@ -211,6 +220,12 @@ function onClickTag(tag: string) {
   }
 }
 
+function revealAddedEngine(uri: string) {
+  filter.value = "";
+  selectedTags.clear();
+  lastAdded.value = scrollTo = uri;
+}
+
 const add = async () => {
   try {
     busyState.retain();
@@ -222,7 +237,7 @@ const add = async () => {
     const timeoutSeconds = appSettings.engineTimeoutSeconds;
     const engine = await api.getUSIEngineInfo(path, timeoutSeconds);
     usiEngines.value.addEngine(engine);
-    lastAdded.value = scrollTo = engine.uri;
+    revealAddedEngine(engine.uri);
   } catch (e) {
     useErrorStore().add(e);
   } finally {
@@ -272,7 +287,7 @@ const duplicate = (uri: string) => {
   const src = usiEngines.value.getEngine(uri) as USIEngine;
   const engine = duplicateEngine(src);
   usiEngines.value.addEngine(engine);
-  lastAdded.value = scrollTo = engine.uri;
+  revealAddedEngine(engine.uri);
 };
 
 const saveAndClose = async () => {
@@ -316,7 +331,7 @@ const downloadInstalled = (engines: USIEngine[]) => {
     usiEngines.value.addEngine(engine);
   }
   if (engines.length) {
-    lastAdded.value = scrollTo = engines[0].uri;
+    revealAddedEngine(engines[0].uri);
   }
 };
 // 更新したパッケージを参照している項目を新しい版へ向ける。
@@ -360,6 +375,13 @@ const downloadUpdated = (oldEnginePaths: string[], newEngine: USIEngine) => {
   border-radius: 0.5em;
   box-shadow: 1px 1px 3px 0 var(--control-shadow-color);
   user-select: none;
+}
+.setup-note {
+  margin: 0.6em;
+  padding: 0.65em 1em;
+  border-inline-start: 3px solid currentColor;
+  line-height: 1.5;
+  text-align: start;
 }
 .download-link {
   margin-left: 10px;
